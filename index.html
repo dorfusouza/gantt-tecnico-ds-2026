@@ -77,7 +77,7 @@ const TURMAS = [
     ['Projetos de Software 2', 'Docente B', 2, [['04-09','06-09'], ['08-11','11-12']], null, 120, 120],
     ['Dispositivos Móveis', 'Docente A', 1, [['03-03','03-03'], ['04-14','04-14'], ['07-23','10-29']], null, 160, 160],
     ['Teste de Software', 'Docente B', 2, [['10-01','12-08']], [['11-19','11-19'], ['11-26','11-26'], ['12-03','12-17']], 38, 60, 60],
-    ['Internet das Coisas', 'Docente A', 1, [['09-08','09-08'], ['09-17','09-17'], ['11-03','12-10']], [['11-10','11-10'], ['11-19','11-19'], ['12-15','12-17']], 82, 100, 100]
+    ['Internet das Coisas', 'Docente A', 1, [['09-08','09-08'], ['09-17','09-17'], ['11-03','12-10']], [['12-15','12-17']], 88, 100, 100]
   ]]
 ];
 const dia = md => Date.UTC(2026, Number(md.slice(0, 2)) - 1, Number(md.slice(3)));
@@ -172,7 +172,7 @@ TURMAS.forEach(([titulo, ucs]) => {
   // [data, aulas, UC, observação, situação]
   const UC = {
     be: ['Programação Back-End', 'Docente A', 1, 140, 140], ps: ['Projetos de Software', 'Docente A', 1, 54, 60], bd: ['Banco de Dados', 'Docente B', 2, 74, 100],
-    iot: ['Internet das Coisas', 'Docente A', 1, 82, 100], ts: ['Teste de Software', 'Docente B', 2, 38, 60], mob: ['Dispositivos Móveis', 'Docente A', 1, 160, 160], pb2: ['Programação Back-End 2', 'Docente A', 1, 160, 160],
+    iot: ['Internet das Coisas', 'Docente A', 1, 88, 100], ts: ['Teste de Software', 'Docente B', 2, 38, 60], mob: ['Dispositivos Móveis', 'Docente A', 1, 160, 160], pb2: ['Programação Back-End 2', 'Docente A', 1, 160, 160],
     def: ['UC a definir', 'sem UC', 0], def2: ['UC a definir', 'sem UC', 0]
   };
   const L = 'Lançar agora', H = 'Hoje', D = 'Lançar após a aula', F = 'Lançado (informado)', C = 'Lançar', CD = 'Lançar (Docente B)';
@@ -183,8 +183,7 @@ TURMAS.forEach(([titulo, ucs]) => {
       ['16/12 qua', 6, 'ps', 'Precisa de 6 aulas, como em 09/12. Com 4, a UC fica em 58', D], ['16/12 qua', 4, 'bd', 'Mesma divisão de 09/12', D]
     ], ['be', 'ps', 'bd'], {}],
     ['2º ano · Turma 2', [
-      ['10/11 ter', 4, 'iot', 'Tarde. A manhã já tem 6 de IoT', C],
-      ['19/11 qui', 2, 'iot', 'Tarde', C], ['19/11 qui', 2, 'ts', 'Tarde', CD],
+      ['19/11 qui', 2, 'ts', 'Tarde', CD],
       ['26/11 qui', 4, 'ts', 'Tarde', CD],
       ['03/12 qui', 4, 'ts', 'Tarde. O diário já tem a manhã', L],
       ['10/12 qui', 4, 'ts', 'Tarde. O diário já tem a manhã', L],
