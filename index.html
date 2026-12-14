@@ -42,39 +42,42 @@ ul{margin:6px 0 0;padding-left:18px;color:var(--mut);font-size:13px}
 <body>
 <main>
 <h1>Início e fim de cada UC · 2026</h1>
-<p>Técnico em Desenvolvimento de Sistemas · calendário 2026.</p>
+<p>Técnico em Desenvolvimento de Sistemas. Datas e aulas somadas dos diários exportados em 14/12/2026.</p>
 <div class="legenda">
   <span><i style="background:var(--s1)"></i>Docente A</span>
   <span><i style="background:var(--s2)"></i>Docente B</span>
-  <span><i style="background:repeating-linear-gradient(135deg,var(--mut) 0 3px,transparent 3px 7px);border:1.5px solid var(--mut)"></i>Previsto</span>
+  <span><i style="background:repeating-linear-gradient(135deg,var(--mut) 0 3px,transparent 3px 7px);border:1.5px solid var(--mut)"></i>A lançar (ainda fora do diário)</span>
   <span><i style="background:var(--rec);border:1px solid var(--grid)"></i>Recesso (24/06 a 21/07)</span>
-  <span><i style="width:0;border-left:2px dashed var(--hoje);border-radius:0;height:14px"></i>Posição em 14/12</span>
+  <span><i style="width:0;border-left:2px dashed var(--hoje);border-radius:0;height:14px"></i>14/12 (hoje)</span>
 </div>
 <div id="graficos"></div>
 <ul>
-  <li><b>Datas com *:</b> fim previsto.</li>
+  <li><b>Completas:</b> Back-End, Back-End 2 e Mobile, além das UCs já encerradas. Lógica de Programação tem 106 de 100, com as 6 aulas de 10/06.</li>
+  <li><b>Barras listradas:</b> lançamentos que faltam. Com eles, todas as UCs completam a carga. A coluna "Aulas" mostra o total de hoje e o total depois.</li>
+  <li><b>Banco de Dados:</b> os trechos de julho a setembro são anteriores à primeira aula no diário (30/09).</li>
+  <li><b>Datas com *:</b> o fim depende de um lançamento ainda fora do diário.</li>
 </ul>
 <div id="dica" hidden></div>
 </main>
 <script>
 const TURMAS = [
   ['1º ano · Turma 1 (segunda e quarta)', [
-    ['Lógica de Programação', 'Docente A', 1, [['01-26','04-06'], ['06-10','06-10']], null, 0, 100],
-    ['Sistemas Operacionais', 'Docente B', 2, [['01-26','04-29']], null, 0, 120],
-    ['Arquitetura de Redes', 'Docente A', 1, [['04-08','06-22']], null, 0, 100],
-    ['Levantamento de Requisitos', 'Docente B', 2, [['04-27','06-22']], null, 0, 80],
-    ['Linguagem de Marcação', 'Docente B', 2, [['07-29','11-09']], null, 0, 100],
-    ['Programação Back-End', 'Docente A', 1, [['07-22','11-04']], null, 0, 140],
-    ['Banco de Dados', 'Docente B', 2, [['09-30','12-14']], [['12-16','12-16']], 0, 100],
-    ['Projetos de Software', 'Docente A', 1, [['11-09','12-14']], [['12-16','12-16']], 0, 60]
+    ['Lógica de Programação', 'Docente A', 1, [['01-26','04-06'], ['06-10','06-10']], null, 106, 100],
+    ['Sistemas Operacionais', 'Docente B', 2, [['01-26','04-29']], null, 120, 120],
+    ['Arquitetura de Redes', 'Docente A', 1, [['04-08','06-22']], null, 100, 100],
+    ['Levantamento de Requisitos', 'Docente B', 2, [['04-27','06-22']], null, 80, 80],
+    ['Linguagem de Marcação', 'Docente B', 2, [['07-29','11-09']], null, 100, 100],
+    ['Programação Back-End', 'Docente A', 1, [['07-22','11-04']], null, 140, 140],
+    ['Banco de Dados', 'Docente B', 2, [['09-30','12-14']], [['07-22','07-22'], ['07-27','07-27'], ['08-26','08-26'], ['09-14','09-14'], ['09-23','09-23'], ['12-16','12-16']], 74, 100, 100],
+    ['Projetos de Software', 'Docente A', 1, [['11-09','12-14']], [['12-16','12-16']], 54, 60, 60]
   ]],
   ['2º ano · Turma 2 (terça e quinta)', [
-    ['Programação Back-End 2', 'Docente A (8 aulas: Docente B)', 1, [['01-27','06-09'], ['07-23','07-23']], null, 0, 160],
-    ['Programação Front-End', 'Docente B', 2, [['01-27','06-23'], ['07-28','09-08']], null, 0, 200],
-    ['Projetos de Software 2', 'Docente B', 2, [['04-09','06-09'], ['08-11','11-12']], null, 0, 120],
-    ['Dispositivos Móveis', 'Docente A', 1, [['03-03','03-03'], ['04-14','04-14'], ['07-23','10-29']], null, 0, 160],
-    ['Teste de Software', 'Docente B', 2, [['10-01','12-08']], [['12-15','12-17']], 0, 60],
-    ['Internet das Coisas', 'Docente A', 1, [['09-08','09-08'], ['09-17','09-17'], ['11-03','12-10']], [['12-15','12-17']], 0, 100]
+    ['Programação Back-End 2', 'Docente A (8 aulas: Docente B)', 1, [['01-27','06-09'], ['07-23','07-23']], null, 160, 160],
+    ['Programação Front-End', 'Docente B', 2, [['01-27','06-23'], ['07-28','09-08']], null, 200, 200],
+    ['Projetos de Software 2', 'Docente B', 2, [['04-09','06-09'], ['08-11','11-12']], null, 120, 120],
+    ['Dispositivos Móveis', 'Docente A', 1, [['03-03','03-03'], ['04-14','04-14'], ['07-23','10-29']], null, 160, 160],
+    ['Teste de Software', 'Docente B', 2, [['10-01','12-08']], [['11-19','11-19'], ['11-26','11-26'], ['12-03','12-17']], 38, 60, 60],
+    ['Internet das Coisas', 'Docente A', 1, [['09-08','09-08'], ['09-17','09-17'], ['11-03','12-10']], [['11-10','11-10'], ['11-19','11-19'], ['12-15','12-17']], 82, 100, 100]
   ]]
 ];
 const dia = md => Date.UTC(2026, Number(md.slice(0, 2)) - 1, Number(md.slice(3)));
@@ -109,7 +112,7 @@ TURMAS.forEach(([titulo, ucs]) => {
   const cab = el('div', 'linha cab');
   const eixo = el('div', 'eixo');
   MESES.forEach((m, i) => eixo.append(pos(el('span', '', m), x(Math.max(INI, Date.UTC(2026, i, 1))))));
-  cab.append(el('span', '', 'Unidade Curricular'), el('span', '', 'Início'), el('span', '', 'Fim'), eixo, el('span', 'aulas', 'Carga'));
+  cab.append(el('span', '', 'Unidade Curricular'), el('span', '', 'Início'), el('span', '', 'Fim'), eixo, el('span', 'aulas', 'Aulas'));
   s.append(cab);
   ucs.forEach(([nome, docente, cor, trechos, prev, dadas, total, apos]) => {
     const l = el('div', 'linha');
@@ -121,13 +124,13 @@ TURMAS.forEach(([titulo, ucs]) => {
     const fim = ultimoPrev > ultimo ? ultimoPrev : ultimo;
     const trilho = el('div', 'trilho');
     fundo(trilho);
-    const resumo = [nome, 'Docente: ' + docente, 'Início ' + br(inicio) + ' · fim ' + br(fim) + (ultimoPrev > ultimo ? ' (previsto)' : ''), 'Carga: ' + total + ' aulas'];
+    const resumo = [nome, 'Docente: ' + docente, 'Início ' + br(inicio) + ' · fim ' + br(fim) + (ultimoPrev > ultimo ? ' (previsto)' : ''), dadas + ' de ' + total + ' aulas no diário ou informadas', ...(apos ? ['Depois dos lançamentos previstos: ' + apos + ' de ' + total] : [])];
     const barra = ([a, b], previsto) => {
       const d = pos(el('div', 'barra' + (previsto ? ' prev' : '')), x(dia(a)), x(dia(b)) - x(dia(a)));
       d.style.setProperty('--cor', 'var(--s' + cor + ')');
       if (previsto && trechos.some(([i, f]) => a >= i && a <= f)) d.classList.add('dentro');
       d.tabIndex = 0;
-      const periodo = (previsto ? 'Trecho previsto: ' : 'Trecho com aula: ') + br(a) + ' a ' + br(b);
+      const periodo = (previsto ? 'A lançar: ' : 'Trecho com aula: ') + br(a) + ' a ' + br(b);
       d.setAttribute('aria-label', resumo.join('. ') + '. ' + periodo);
       const ver = e => mostrar(e, [...resumo, periodo]);
       d.addEventListener('pointermove', ver);
@@ -139,11 +142,132 @@ TURMAS.forEach(([titulo, ucs]) => {
     trechos.forEach(t => barra(t, false));
     if (prev) prev.forEach(t => barra(t, true));
     l.append(n, el('span', 'd', br(inicio)), el('span', 'd', br(fim) + (ultimoPrev > ultimo ? '*' : '')), trilho,
-      el('span', 'aulas', total + ' aulas'));
+      el('span', 'aulas', apos && apos > dadas ? dadas + ' → ' + apos : dadas + '/' + total + (dadas < total ? ' ⚠' : ' ✓')));
     s.append(l);
   });
   document.getElementById('graficos').append(s);
 });
 </script>
+<div style="max-width:1180px;margin:0 auto">
+<style>
+.proj h2{position:static;margin-bottom:4px}
+.proj h3{font-size:14px;margin:14px 0 4px}
+.proj table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+.proj th{text-align:left;font-weight:600;color:var(--mut);border-bottom:1px solid var(--mut);padding:4px 8px}
+.proj td{border-bottom:1px solid var(--grid);padding:5px 8px;vertical-align:middle}
+.proj td.n,.proj th.n{text-align:right;white-space:nowrap}
+.proj tr.feito td{opacity:.45;text-decoration:line-through}
+.proj tr.dia1 td{border-top:2px solid var(--grid)}
+.proj input{width:17px;height:17px}
+.ponto{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+.sit{white-space:nowrap;font-size:12px;border:1px solid var(--grid);border-radius:99px;padding:1px 8px}
+.proj-titulo{font-size:19px;margin:24px 0 4px}
+@media print{.proj input{width:11px;height:11px}}
+</style>
+<h2 class="proj-titulo">Projeção de lançamentos para fechar o diário de 2026</h2>
+<p>Só as aulas que ainda não estão nos diários de 14/12. A coluna "Total da UC" mostra a soma depois de cada lançamento. Marque a caixa quando lançar.</p>
+<div id="projecao"></div>
+<script>
+(() => {
+  // [data, aulas, UC, observação, situação]
+  const UC = {
+    be: ['Programação Back-End', 'Docente A', 1, 140, 140], ps: ['Projetos de Software', 'Docente A', 1, 54, 60], bd: ['Banco de Dados', 'Docente B', 2, 74, 100],
+    iot: ['Internet das Coisas', 'Docente A', 1, 82, 100], ts: ['Teste de Software', 'Docente B', 2, 38, 60], mob: ['Dispositivos Móveis', 'Docente A', 1, 160, 160], pb2: ['Programação Back-End 2', 'Docente A', 1, 160, 160],
+    def: ['UC a definir', 'sem UC', 0], def2: ['UC a definir', 'sem UC', 0]
+  };
+  const L = 'Lançar agora', H = 'Hoje', D = 'Lançar após a aula', F = 'Lançado (informado)', C = 'Lançar', CD = 'Lançar (Docente B)';
+  const TURMAS = [
+    ['1º ano · Turma 1', [
+      ['22/07 qua', 4, 'bd', 'Anterior a 30/09, a 1ª aula da UC no diário', CD], ['27/07 seg', 6, 'bd', 'Anterior a 30/09, a 1ª aula da UC no diário', CD],
+      ['26/08 qua', 4, 'bd', 'Anterior a 30/09, a 1ª aula da UC no diário', CD], ['14/09 seg', 4, 'bd', 'Anterior a 30/09, a 1ª aula da UC no diário', CD], ['23/09 qua', 4, 'bd', 'Anterior a 30/09, a 1ª aula da UC no diário', CD],
+      ['16/12 qua', 6, 'ps', 'Precisa de 6 aulas, como em 09/12. Com 4, a UC fica em 58', D], ['16/12 qua', 4, 'bd', 'Mesma divisão de 09/12', D]
+    ], ['be', 'ps', 'bd'], {}],
+    ['2º ano · Turma 2', [
+      ['10/11 ter', 4, 'iot', 'Tarde. A manhã já tem 6 de IoT', C],
+      ['19/11 qui', 2, 'iot', 'Tarde', C], ['19/11 qui', 2, 'ts', 'Tarde', CD],
+      ['26/11 qui', 4, 'ts', 'Tarde', CD],
+      ['03/12 qui', 4, 'ts', 'Tarde. O diário já tem a manhã', L],
+      ['10/12 qui', 4, 'ts', 'Tarde. O diário já tem a manhã', L],
+      ['15/12 ter', 6, 'iot', 'Manhã', D], ['15/12 ter', 4, 'ts', 'Tarde', D],
+      ['17/12 qui', 6, 'iot', 'Manhã. Registrar como aula de 3ª feira', D], ['17/12 qui', 4, 'ts', 'Tarde. Registrar como aula de 3ª feira', D]
+    ], ['pb2', 'mob', 'iot', 'ts'], {}]
+  ];
+  const AJUSTES = [
+  ];
+  const CHAVE = 'gantt-projecao-2026-10-12-b';
+  let feitos = new Set();
+  try { feitos = new Set(JSON.parse(localStorage.getItem(CHAVE) || '[]')); } catch (e) {}
+  const salvar = () => { try { localStorage.setItem(CHAVE, JSON.stringify([...feitos])); } catch (e) {} };
+  const nomeUC = k => {
+    const td = el('td');
+    const p = el('span', 'ponto');
+    p.style.background = UC[k][2] ? 'var(--s' + UC[k][2] + ')' : 'var(--mut)';
+    td.append(p, document.createTextNode(UC[k][0] + (UC[k][2] ? ' (' + UC[k][1] + ')' : '')));
+    return td;
+  };
+  const tabela = (titulos, numericas) => {
+    const t = el('table'), tr = el('tr');
+    titulos.forEach((h, i) => tr.append(el('th', numericas.includes(i) ? 'n' : '', h)));
+    t.append(tr);
+    return t;
+  };
+  TURMAS.forEach(([titulo, linhas, ordem, comoFechar]) => {
+    const s = el('section', 'proj');
+    s.append(el('h2', '', titulo), el('h3', '', 'Lançamentos'));
+    const soma = {};
+    linhas.forEach(l => { soma[l[2]] = UC[l[2]][3] || 0; });
+    ordem.forEach(k => { soma[k] = UC[k][3]; });
+    const t = tabela(['Feito', 'Data', 'Unidade Curricular', 'Aulas', 'Total da UC', 'Situação', 'Observação'], [3, 4]);
+    let anterior = '';
+    linhas.forEach(([data, aulas, k, obs, sit]) => {
+      soma[k] += aulas;
+      const id = titulo + '|' + data + '|' + k;
+      const feito = sit === F || feitos.has(id);
+      const tr = el('tr', (feito ? 'feito' : '') + (anterior && anterior !== data ? ' dia1' : ''));
+      anterior = data;
+      const caixa = el('input');
+      caixa.type = 'checkbox';
+      caixa.checked = feito;
+      caixa.disabled = sit === F;
+      caixa.setAttribute('aria-label', 'Lançado: ' + data + ' ' + UC[k][0]);
+      caixa.addEventListener('change', () => { caixa.checked ? feitos.add(id) : feitos.delete(id); tr.classList.toggle('feito', caixa.checked); salvar(); });
+      const c = el('td'); c.append(caixa);
+      const st = el('td'); st.append(el('span', 'sit', sit));
+      tr.append(c, el('td', '', data), nomeUC(k), el('td', 'n', (aulas > 0 ? '+' : '') + aulas), el('td', 'n', UC[k][4] ? soma[k] + ' de ' + UC[k][4] : '—'), st, el('td', '', obs));
+      t.append(tr);
+    });
+    s.append(t, el('h3', '', 'Como cada UC termina'));
+    const r = tabela(['Unidade Curricular', 'No diário em 14/12', 'Depois da projeção', 'Previstas', 'Resultado', 'Como fechar o que falta'], [1, 2, 3]);
+    ordem.forEach(k => {
+      const falta = UC[k][4] - soma[k];
+      const tr = el('tr');
+      tr.append(nomeUC(k), el('td', 'n', String(UC[k][3])), el('td', 'n', String(soma[k])), el('td', 'n', String(UC[k][4])),
+        el('td', '', falta > 0 ? '⚠ faltam ' + falta : '✓ fecha'), el('td', '', falta > 0 ? comoFechar[k] : ''));
+      r.append(tr);
+    });
+    s.append(r);
+    document.getElementById('projecao').append(s);
+  });
+  if (!AJUSTES.length) return;
+  const a = el('section', 'proj');
+  a.append(el('h2', '', 'Vaga sem UC definida'), el('p', '', 'Para todo dia da turma fechar 10 aulas. Estas aulas não entram nos totais por UC acima. O fechamento é anual.'));
+  const ta = tabela(['Data', 'Turma', 'Aulas', 'UC', 'Observação', 'Situação'], [2]);
+  AJUSTES.forEach(([data, turma, n, uc, obs, sit]) => {
+    const tr = el('tr'), st = el('td');
+    st.append(el('span', 'sit', sit));
+    tr.append(el('td', '', data), el('td', '', turma), el('td', 'n', n), el('td', '', uc), el('td', '', obs), st);
+    ta.append(tr);
+  });
+  a.append(ta);
+  document.getElementById('projecao').append(a);
+})();
+</script>
+<ul>
+  <li>O curso tem aulas multidisciplinares: estes lançamentos acertam a carga horária de aulas já dadas, com o conteúdo entregue. A presença segue o aluno na escola no dia.</li>
+  <li>O calendário indica grade de 2ª feira em 09/12 e 16/12. O diário lançou 6 aulas de Projetos em 09/12, como numa quarta; a projeção mantém essa divisão em 16/12. O dia 17/12 é registrado como 3ª feira.</li>
+  <li>Sexta não entra na conta. Sábado é backup: nenhum é necessário para as UCs.</li>
+  <li>1º ano: as 6 aulas de Lógica de Programação em 18/02 estão em dia não letivo, compensado em 21/02. Perguntar à secretaria se o lançamento pode ficar como está.</li>
+</ul>
+</div>
 </body>
 </html>
