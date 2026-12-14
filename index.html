@@ -54,7 +54,6 @@ ul{margin:6px 0 0;padding-left:18px;color:var(--mut);font-size:13px}
 <ul>
   <li><b>Completas:</b> Back-End, Back-End 2 e Mobile, além das UCs já encerradas. Lógica de Programação tem 106 de 100, com as 6 aulas de 10/06.</li>
   <li><b>Barras listradas:</b> lançamentos que faltam. Com eles, todas as UCs completam a carga. A coluna "Aulas" mostra o total de hoje e o total depois.</li>
-  <li><b>Banco de Dados:</b> os trechos de julho a setembro são anteriores à primeira aula no diário (30/09).</li>
   <li><b>Datas com *:</b> o fim depende de um lançamento ainda fora do diário.</li>
 </ul>
 <div id="dica" hidden></div>
@@ -76,7 +75,7 @@ const TURMAS = [
     ['Programação Front-End', 'Docente B', 2, [['01-27','06-23'], ['07-28','09-08']], null, 200, 200],
     ['Projetos de Software 2', 'Docente B', 2, [['04-09','06-09'], ['08-11','11-12']], null, 120, 120],
     ['Dispositivos Móveis', 'Docente A', 1, [['03-03','03-03'], ['04-14','04-14'], ['07-23','10-29']], null, 160, 160],
-    ['Teste de Software', 'Docente B', 2, [['10-01','12-08']], [['11-19','11-19'], ['11-26','11-26'], ['12-03','12-17']], 38, 60, 60],
+    ['Teste de Software', 'Docente B', 2, [['10-01','12-10']], [['12-15','12-17']], 52, 60, 60],
     ['Internet das Coisas', 'Docente A', 1, [['09-08','09-08'], ['09-17','09-17'], ['11-03','12-10']], [['12-15','12-17']], 88, 100, 100]
   ]]
 ];
@@ -172,21 +171,17 @@ TURMAS.forEach(([titulo, ucs]) => {
   // [data, aulas, UC, observação, situação]
   const UC = {
     be: ['Programação Back-End', 'Docente A', 1, 140, 140], ps: ['Projetos de Software', 'Docente A', 1, 54, 60], bd: ['Banco de Dados', 'Docente B', 2, 74, 100],
-    iot: ['Internet das Coisas', 'Docente A', 1, 88, 100], ts: ['Teste de Software', 'Docente B', 2, 38, 60], mob: ['Dispositivos Móveis', 'Docente A', 1, 160, 160], pb2: ['Programação Back-End 2', 'Docente A', 1, 160, 160],
+    iot: ['Internet das Coisas', 'Docente A', 1, 88, 100], ts: ['Teste de Software', 'Docente B', 2, 52, 60], mob: ['Dispositivos Móveis', 'Docente A', 1, 160, 160], pb2: ['Programação Back-End 2', 'Docente A', 1, 160, 160],
     def: ['UC a definir', 'sem UC', 0], def2: ['UC a definir', 'sem UC', 0]
   };
   const L = 'Lançar agora', H = 'Hoje', D = 'Lançar após a aula', F = 'Lançado (informado)', C = 'Lançar', CD = 'Lançar (Docente B)';
   const TURMAS = [
     ['1º ano · Turma 1', [
-      ['22/07 qua', 4, 'bd', 'Anterior a 30/09, a 1ª aula da UC no diário', CD], ['27/07 seg', 6, 'bd', 'Anterior a 30/09, a 1ª aula da UC no diário', CD],
-      ['26/08 qua', 4, 'bd', 'Anterior a 30/09, a 1ª aula da UC no diário', CD], ['14/09 seg', 4, 'bd', 'Anterior a 30/09, a 1ª aula da UC no diário', CD], ['23/09 qua', 4, 'bd', 'Anterior a 30/09, a 1ª aula da UC no diário', CD],
+      ['22/07 qua', 4, 'bd', '', CD], ['27/07 seg', 6, 'bd', '', CD],
+      ['26/08 qua', 4, 'bd', '', CD], ['14/09 seg', 4, 'bd', '', CD], ['23/09 qua', 4, 'bd', '', CD],
       ['16/12 qua', 6, 'ps', 'Precisa de 6 aulas, como em 09/12. Com 4, a UC fica em 58', D], ['16/12 qua', 4, 'bd', 'Mesma divisão de 09/12', D]
     ], ['be', 'ps', 'bd'], {}],
     ['2º ano · Turma 2', [
-      ['19/11 qui', 2, 'ts', 'Tarde', CD],
-      ['26/11 qui', 4, 'ts', 'Tarde', CD],
-      ['03/12 qui', 4, 'ts', 'Tarde. O diário já tem a manhã', L],
-      ['10/12 qui', 4, 'ts', 'Tarde. O diário já tem a manhã', L],
       ['15/12 ter', 6, 'iot', 'Manhã', D], ['15/12 ter', 4, 'ts', 'Tarde', D],
       ['17/12 qui', 6, 'iot', 'Manhã. Registrar como aula de 3ª feira', D], ['17/12 qui', 4, 'ts', 'Tarde. Registrar como aula de 3ª feira', D]
     ], ['pb2', 'mob', 'iot', 'ts'], {}]
@@ -262,10 +257,9 @@ TURMAS.forEach(([titulo, ucs]) => {
 })();
 </script>
 <ul>
-  <li>O curso tem aulas multidisciplinares: estes lançamentos acertam a carga horária de aulas já dadas, com o conteúdo entregue. A presença segue o aluno na escola no dia.</li>
+  <li>O curso tem aulas multidisciplinares: estes lançamentos acertam a carga horária de aulas já dadas, com o conteúdo entregue.</li>
   <li>O calendário indica grade de 2ª feira em 09/12 e 16/12. O diário lançou 6 aulas de Projetos em 09/12, como numa quarta; a projeção mantém essa divisão em 16/12. O dia 17/12 é registrado como 3ª feira.</li>
   <li>Sexta não entra na conta. Sábado é backup: nenhum é necessário para as UCs.</li>
-  <li>1º ano: as 6 aulas de Lógica de Programação em 18/02 estão em dia não letivo, compensado em 21/02. Perguntar à secretaria se o lançamento pode ficar como está.</li>
 </ul>
 </div>
 </body>
