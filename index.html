@@ -52,7 +52,7 @@ ul{margin:6px 0 0;padding-left:18px;color:var(--mut);font-size:13px}
 </div>
 <div id="graficos"></div>
 <ul>
-  <li><b>Completas:</b> Back-End, Back-End 2 e Mobile, além das UCs já encerradas. Lógica de Programação tem 106 de 100, com as 6 aulas de 10/06.</li>
+  <li><b>Completas:</b> Back-End, Back-End 2 e Mobile, além das UCs já encerradas.</li>
   <li><b>Barras listradas:</b> lançamentos que faltam. Com eles, todas as UCs completam a carga. A coluna "Aulas" mostra o total de hoje e o total depois.</li>
   <li><b>Datas com *:</b> o fim depende de um lançamento ainda fora do diário.</li>
 </ul>
@@ -61,7 +61,7 @@ ul{margin:6px 0 0;padding-left:18px;color:var(--mut);font-size:13px}
 <script>
 const TURMAS = [
   ['1º ano · Turma 1 (segunda e quarta)', [
-    ['Lógica de Programação', 'Docente A', 1, [['01-26','04-06'], ['06-10','06-10']], null, 106, 100],
+    ['Lógica de Programação', 'Docente A', 1, [['01-26','04-06'], ['06-10','06-10']], null, 106, 100, 100],
     ['Sistemas Operacionais', 'Docente B', 2, [['01-26','04-29']], null, 120, 120],
     ['Arquitetura de Redes', 'Docente A', 1, [['04-08','06-22']], null, 100, 100],
     ['Levantamento de Requisitos', 'Docente B', 2, [['04-27','06-22']], null, 80, 80],
@@ -141,7 +141,7 @@ TURMAS.forEach(([titulo, ucs]) => {
     trechos.forEach(t => barra(t, false));
     if (prev) prev.forEach(t => barra(t, true));
     l.append(n, el('span', 'd', br(inicio)), el('span', 'd', br(fim) + (ultimoPrev > ultimo ? '*' : '')), trilho,
-      el('span', 'aulas', apos && apos > dadas ? dadas + ' → ' + apos : dadas + '/' + total + (dadas < total ? ' ⚠' : ' ✓')));
+      el('span', 'aulas', apos && apos !== dadas ? dadas + ' → ' + apos : dadas + '/' + total + (dadas < total ? ' ⚠' : ' ✓')));
     s.append(l);
   });
   document.getElementById('graficos').append(s);
@@ -170,15 +170,15 @@ TURMAS.forEach(([titulo, ucs]) => {
 (() => {
   // [data, aulas, UC, observação, situação]
   const UC = {
-    be: ['Programação Back-End', 'Docente A', 1, 140, 140], ps: ['Projetos de Software', 'Docente A', 1, 54, 60], bd: ['Banco de Dados', 'Docente B', 2, 96, 100],
+    lg: ['Lógica de Programação', 'Docente A', 1, 106, 100], be: ['Programação Back-End', 'Docente A', 1, 140, 140], ps: ['Projetos de Software', 'Docente A', 1, 54, 60], bd: ['Banco de Dados', 'Docente B', 2, 96, 100],
     iot: ['Internet das Coisas', 'Docente A', 1, 88, 100], ts: ['Teste de Software', 'Docente B', 2, 52, 60], mob: ['Dispositivos Móveis', 'Docente A', 1, 160, 160], pb2: ['Programação Back-End 2', 'Docente A', 1, 160, 160],
     def: ['UC a definir', 'sem UC', 0], def2: ['UC a definir', 'sem UC', 0]
   };
-  const L = 'Lançar agora', H = 'Hoje', D = 'Lançar após a aula', F = 'Lançado (informado)', C = 'Lançar', CD = 'Lançar (Docente B)';
+  const R = 'Remover do diário', L = 'Lançar agora', H = 'Hoje', D = 'Lançar após a aula', F = 'Lançado (informado)', C = 'Lançar', CD = 'Lançar (Docente B)';
   const TURMAS = [
     ['1º ano · Turma 1', [
-      ['16/12 qua', 6, 'ps', 'Precisa de 6 aulas, como em 09/12. Com 4, a UC fica em 58', D], ['16/12 qua', 4, 'bd', 'Mesma divisão de 09/12', D]
-    ], ['be', 'ps', 'bd'], {}],
+      ['18/02 qua', -6, 'lg', 'Acerto da carga da UC', R], ['16/12 qua', 6, 'ps', 'Precisa de 6 aulas, como em 09/12. Com 4, a UC fica em 58', D], ['16/12 qua', 4, 'bd', 'Mesma divisão de 09/12', D]
+    ], ['lg', 'be', 'ps', 'bd'], {}],
     ['2º ano · Turma 2', [
       ['15/12 ter', 6, 'iot', 'Manhã', D], ['15/12 ter', 4, 'ts', 'Tarde', D],
       ['17/12 qui', 6, 'iot', 'Manhã. Registrar como aula de 3ª feira', D], ['17/12 qui', 4, 'ts', 'Tarde. Registrar como aula de 3ª feira', D]
