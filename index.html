@@ -42,13 +42,13 @@ ul{margin:6px 0 0;padding-left:18px;color:var(--mut);font-size:13px}
 <body>
 <main>
 <h1>Início e fim de cada UC · 2026</h1>
-<p>Técnico em Desenvolvimento de Sistemas. Datas e aulas somadas dos diários exportados em 15/12/2026.</p>
+<p>Técnico em Desenvolvimento de Sistemas. Datas e aulas somadas dos diários exportados em 16/12/2026 (1º ano) e 15/12/2026 (2º ano).</p>
 <div class="legenda">
   <span><i style="background:var(--s1)"></i>Docente A</span>
   <span><i style="background:var(--s2)"></i>Docente B</span>
   <span><i style="background:repeating-linear-gradient(135deg,var(--mut) 0 3px,transparent 3px 7px);border:1.5px solid var(--mut)"></i>A lançar (ainda fora do diário)</span>
   <span><i style="background:var(--rec);border:1px solid var(--grid)"></i>Recesso (24/06 a 21/07)</span>
-  <span><i style="width:0;border-left:2px dashed var(--hoje);border-radius:0;height:14px"></i>15/12 (hoje)</span>
+  <span><i style="width:0;border-left:2px dashed var(--hoje);border-radius:0;height:14px"></i>16/12 (hoje)</span>
 </div>
 <div id="graficos"></div>
 <ul>
@@ -68,7 +68,7 @@ const TURMAS = [
     ['Linguagem de Marcação', 'Docente B', 2, [['07-29','11-09']], null, 100, 100],
     ['Programação Back-End', 'Docente A', 1, [['07-22','11-04']], null, 140, 140],
     ['Banco de Dados', 'Docente B', 2, [['07-22','07-22'], ['07-27','07-27'], ['08-26','08-26'], ['09-14','09-14'], ['09-23','09-23'], ['09-30','12-14']], [['12-16','12-16']], 96, 100, 100],
-    ['Projetos de Software', 'Docente A', 1, [['11-09','12-14']], [['12-16','12-16']], 54, 60, 60]
+    ['Projetos de Software', 'Docente A', 1, [['11-09','12-16']], null, 60, 60]
   ]],
   ['2º ano · Turma 2 (terça e quinta)', [
     ['Programação Back-End 2', 'Docente A (8 aulas: Docente B)', 1, [['01-27','06-09'], ['07-23','07-23']], null, 160, 160],
@@ -95,7 +95,7 @@ function pos(n, esq, larg) { n.style.left = esq + '%'; if (larg !== undefined) n
 function fundo(trilho) {
   trilho.append(pos(el('div', 'recesso'), x(dia('06-24')), x(dia('07-22')) - x(dia('06-24'))));
   for (let m = 1; m <= 11; m++) trilho.append(pos(el('div', 'mes'), x(Date.UTC(2026, m, 1))));
-  trilho.append(pos(el('div', 'hoje'), x(dia('12-15'))));
+  trilho.append(pos(el('div', 'hoje'), x(dia('12-16'))));
 }
 function mostrar(e, linhas) {
   dica.replaceChildren(...linhas.map((t, i) => el(i ? 'div' : 'b', '', t)));
@@ -164,23 +164,23 @@ TURMAS.forEach(([titulo, ucs]) => {
 @media print{.proj input{width:11px;height:11px}}
 </style>
 <h2 class="proj-titulo">Projeção de lançamentos para fechar o diário de 2026</h2>
-<p>Só as aulas que ainda não estão nos diários de 15/12. A coluna "Total da UC" mostra a soma depois de cada lançamento. Marque a caixa quando lançar.</p>
+<p>Só as aulas que ainda não estão no último diário de cada turma. A coluna "Total da UC" mostra a soma depois de cada lançamento. Marque a caixa quando lançar.</p>
 <div id="projecao"></div>
 <script>
 (() => {
   // [data, aulas, UC, observação, situação]
   const UC = {
-    be: ['Programação Back-End', 'Docente A', 1, 140, 140], ps: ['Projetos de Software', 'Docente A', 1, 54, 60], bd: ['Banco de Dados', 'Docente B', 2, 96, 100],
+    be: ['Programação Back-End', 'Docente A', 1, 140, 140], ps: ['Projetos de Software', 'Docente A', 1, 60, 60], bd: ['Banco de Dados', 'Docente B', 2, 96, 100],
     iot: ['Internet das Coisas', 'Docente A', 1, 94, 100], ts: ['Teste de Software', 'Docente B', 2, 52, 60], mob: ['Dispositivos Móveis', 'Docente A', 1, 160, 160], pb2: ['Programação Back-End 2', 'Docente A', 1, 160, 160],
     def: ['UC a definir', 'sem UC', 0], def2: ['UC a definir', 'sem UC', 0]
   };
   const M = 'Lançar amanhã', L = 'Lançar agora', H = 'Hoje', D = 'Lançar após a aula', F = 'Lançado (informado)', C = 'Lançar', CD = 'Lançar (Docente B)';
   const TURMAS = [
     ['1º ano · Turma 1', [
-      ['16/12 qua', 6, 'ps', 'Precisa de 6 aulas, como em 09/12. Com 4, a UC fica em 58', M], ['16/12 qua', 4, 'bd', 'Mesma divisão de 09/12', M]
+      ['16/12 qua', 4, 'bd', 'Tarde. Mesma divisão de 09/12', CD]
     ], ['be', 'ps', 'bd'], {}],
     ['2º ano · Turma 2', [
-      ['15/12 ter', 4, 'ts', 'Tarde', D],
+      ['15/12 ter', 4, 'ts', 'Tarde. Ainda fora do diário exportado em 15/12 de manhã', CD],
       ['17/12 qui', 6, 'iot', 'Manhã. Registrar como aula de 3ª feira', D], ['17/12 qui', 4, 'ts', 'Tarde. Registrar como aula de 3ª feira', D]
     ], ['pb2', 'mob', 'iot', 'ts'], {}]
   ];
@@ -229,7 +229,7 @@ TURMAS.forEach(([titulo, ucs]) => {
       t.append(tr);
     });
     s.append(t, el('h3', '', 'Como cada UC termina'));
-    const r = tabela(['Unidade Curricular', 'No diário em 15/12', 'Depois da projeção', 'Previstas', 'Resultado', 'Como fechar o que falta'], [1, 2, 3]);
+    const r = tabela(['Unidade Curricular', 'No último diário', 'Depois da projeção', 'Previstas', 'Resultado', 'Como fechar o que falta'], [1, 2, 3]);
     ordem.forEach(k => {
       const falta = UC[k][4] - soma[k];
       const tr = el('tr');
